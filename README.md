@@ -91,6 +91,12 @@ npm run release:sources
 `@ffmpeg/core` のversionを変更する場合、単にpackage.jsonだけ更新してはいけません。対応するupstream release commit / build inputs / source bundleを同時に更新します。
 
 
+## 共通ヘッダー・フッターのPR検査
+
+通常の変更と自動配布の両方で、PRの最新コミットに対する `shared-chrome/recipient-policy` の成功を確認します。
+この公開リポジトリでは、GitHub Actions のイベントポリシーで `.github/workflows/shared-chrome-policy.yml` だけに `pull_request_target` を許可しています。
+検査は `main` 側のコードを実行し、PRの内容はデータとして読み取ります。ファイル名を変更するときは、許可対象とHome側の配布検証も合わせて確認してください。
+
 ### Static guide Header/Footer
 
 Production builds embed the validated local shared Chrome into static public guide pages, preserving article content. React guide pages use the same generated wrappers as the app. No remote synchronization occurs during build. Run the normal build and preview its output to check guides; CI independently verifies the generated pages with node scripts/shared-chrome/static-pages.mjs --verify. Missing guide slots or legacy Header/Footer scripts in published HTML fail the build. Guide v1 article behavior remains separate from Header/Footer synchronization.
